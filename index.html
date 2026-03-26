@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>DEOM Taller</title>
+<style>
+body{
+  font-family:Arial;
+  margin:0;
+  background:url('https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2') no-repeat center center fixed;
+  background-size:cover;
+  color:white;
+}
+.container{background:rgba(0,0,0,0.7);padding:20px}
+input,button{margin:5px;padding:10px}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🔧 DEOM - Sistema de Taller</h1>
+
+<h2>Clientes</h2>
+<input id="cliente" placeholder="Cliente">
+<input id="vehiculo" placeholder="Vehículo">
+<button onclick="addCliente()">Agregar</button>
+<ul id="lista"></ul>
+
+<script>
+const API = '';
+
+async function addCliente(){
+  await fetch(API+'/clientes',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({cliente:cliente.value,vehiculo:vehiculo.value})
+  });
+  load();
+}
+
+async function load(){
+  let r = await fetch(API+'/clientes');
+  let d = await r.json();
+  lista.innerHTML = d.map(c=>`<li>${c.cliente} - ${c.vehiculo}</li>`).join('');
+}
+
+load();
+</script>
+</div>
+</body>
+</html>
